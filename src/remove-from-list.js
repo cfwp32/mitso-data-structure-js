@@ -20,6 +20,19 @@ import { NotImplementedError } from '../extensions/index.js';
  */
 
 export default function removeKFromList(/* l, k */) {
-  throw new NotImplementedError('Not implemented');
-  // remove line with error and write your code here
-}
+   
+        const dummy = { next: l };
+        let current = dummy;
+
+        while (current.next !== null) {
+            if (current.next.value === k) {
+                // Если нашли совпадение, "перепрыгиваем" через этот узел
+                current.next = current.next.next;
+            } else {
+                // Иначе просто идем дальше
+                current = current.next;
+            }
+        }
+
+        return dummy.next; // Возвращаем обновленную голову списка
+    }
