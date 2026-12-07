@@ -13,18 +13,19 @@ import { NotImplementedError } from "../extensions/index.js";
  *
  */
 export default class Stack {
-  push(/* element */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+    constructor() {
+        this.items = [];
+    }
 
-  pop() {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+    push(element) {
+        this.items.push(element);
+    }
 
-  peek() {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+    pop() {
+        return this.items.pop();
+    }
+
+    peek() {
+        return this.items[this.items.length - 1];
+    }
 }
