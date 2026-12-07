@@ -1,80 +1,51 @@
 import { NotImplementedError } from "../extensions/index.js";
 
 export default class BloomFilter {
-  /**
-   * @param {number} size - the size of the storage.
-   */
-  constructor() {
-    // Bloom filter size directly affects the likelihood of false positives.
-    // The bigger the size the lower the likelihood of false positives.
-  }
+    constructor(size = 100) {
+        this.size = size;
+        this.storage = new Array(size).fill(0);
+    }
 
-  /**
-   * @param {string} item
-   */
-  insert(/* item */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+    hash1(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = (hash + str.charCodeAt(i)) % this.size;
+        }
+        return hash;
+    }
 
-  /**
-   * @param {string} item
-   * @return {boolean}
-   */
-  mayContain(/* item */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+    hash2(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = (hash + str.charCodeAt(i) * 31) % this.size;
+        }
+        return hash;
+    }
 
-  /**
-   * Creates the data store for our filter.
-   * We use this method to generate the store in order to
-   * encapsulate the data itself and only provide access
-   * to the necessary methods.
-   *
-   * @param {number} size
-   * @return {Object}
-   */
-  createStore(/* size */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+    hash3(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = (hash + str.charCodeAt(i) * 17) % this.size;
+        }
+        return hash;
+    }
 
-  /**
-   * @param {string} item
-   * @return {number}
-   */
-  hash1(/* item */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+    insert(item) {
+        const str = String(item);
+        this.storage[this.hash1(str)] = 1;
+        this.storage[this.hash2(str)] = 1;
+        this.storage[this.hash3(str)] = 1;
+    }
 
-  /**
-   * @param {string} item
-   * @return {number}
-   */
-  hash2(/* item */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+    mayContain(item) {
+        const str = String(item);
+        const h1 = this.hash1(str);
+        const h2 = this.hash2(str);
+        const h3 = this.hash3(str);
 
-  /**
-   * @param {string} item
-   * @return {number}
-   */
-  hash3(/* item */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
-
-  /**
-   * Runs all 3 hash functions on the input and returns an array of results.
-   *
-   * @param {string} item
-   * @return {number[]}
-   */
-  getHashValues(/* item */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
-  }
+        if (this.storage[h1] === 0 || this.storage[h2] === 0 || this.storage[h3] === 0) {
+            return false;
+        }
+        return true;
+    }
 }
